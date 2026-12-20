@@ -5,7 +5,7 @@ from archlib import Diagram
 W, H = 1250, 1030
 d = Diagram(W, H, "Design Google Drive / Dropbox", "File sync: pre-signed S3 transfers, relational metadata, pub/sub notifications, CDN reads")
 
-d.group(240, 150, 560, 350, "Region (replicable: NA / EU / APAC)", "#1a73e8", dash=False, fill="#f8faff", label_w=290)
+d.group(240, 150, 560, 350, "Region (replicable)", "#1a73e8", dash=False, fill="#f8faff", label_w=190)
 
 d.node("ca", 90, 230, "Client A", "user", "actor", "desktop · mobile · web")
 d.node("lb", 290, 230, "Load balancer", "lb", "network", "ELB")

@@ -15,7 +15,7 @@ lanes = [
             (2, "media?", "Processor stores media through the asset service and gets back a media id (URLs may go to a URL shortener)"),
             (3, "write", "Tweet row written to Cassandra (and cache); 200 OK returned as soon as the DB write succeeds"),
             (4, "publish", "Event published to Kafka for async processing; cache-write failures are handled internally, not blocking the user")]},
- {"name": "FAN-OUT  ·  asynchronous, eventually consistent (10-60 s)", "color": "#F29900",
+ {"name": "FAN-OUT  ·  asynchronous, eventually consistent (30-60 s)", "color": "#F29900",
   "nodes": [("Kafka", "bolt", "compute", "tweet events"),
             ("Fan-out consumers", "pipeline", "compute", "look up followers,\nemit (author, follower, tweet id)"),
             ("Redis channels", "bolt", "ops", "one per follower"),
@@ -38,6 +38,6 @@ lanes = [
 ]
 build(os.path.join(os.path.dirname(__file__), "architecture.svg"), "Design Twitter",
       "Post a tweet · home/user timeline · follow · Kafka fan-out into Redis timelines · Cassandra wide rows", lanes,
-      notes=["Scale: 1B users, 100M tweets/day ≈ 1.2k writes/s (6-12k at peak); 20 followers avg → ~100k fan-out messages/s; reads:writes ≈ 10-20:1",
+      notes=["Scale: 1B users, 100M tweets/day ≈ 1.2k writes/s (6-12k at peak); 20 followers avg → ~24k fan-out msgs/s avg, ~240k peak; reads:writes ≈ 10-20:1",
              "Storage: 100M tweets × ~200 KB incl. media ≈ 20 TB/day (the video said 10 TB, an arithmetic slip); text alone ≤ ~560 B (280 chars)",
              "Hot users: skip fan-out above ~10-50k followers and pull their tweets on read. IDs: 64-bit Snowflake-style (41-bit time, 10-bit worker, 12-bit sequence)"])

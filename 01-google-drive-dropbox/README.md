@@ -18,6 +18,7 @@
 
 - 100M signed-up users, 1M DAU, 1 file/day each, 5 MB average, 10 GB max file, 15 GB quota per user.
 - Storage ≈ 100M × 15 GB ≈ **1.5 PB** worst case.
+  - Note: the arithmetic is off by 1000×. 100M × 15 GB = 1.5 × 10⁹ GB = **1.5 EB** worst case. Real usage is far lower since few users fill their quota, but it is still PB-scale or more, which only strengthens the case for S3.
 - ~1M uploads/day ≈ **11 QPS**, peak ≈ 20 QPS. Traffic ≈ 5 TB/day.
 - Takeaway: nothing exotic. The design is driven by *file size and trust*, not request rate.
 
@@ -55,6 +56,7 @@
 
 - **Regionalise**: treat everything except S3/CDN as a box that can be duplicated per region. Gives lower latency and a failover target; S3 and CDN are already global.
 - **S3 key prefixes**: S3 partitions hot prefixes in the background and can throw errors while it does. Put a short random string before the user id to spread keys.
+  - Note: dated. Since 2018 S3 scales automatically to at least 3,500 writes/s and 5,500 reads/s *per prefix*, so random prefixes are rarely needed now.
 - **CDN in front of S3** for read-heavy and shared files; cheaper and regionally faster.
 - **Versioning**: S3 offers it almost for free, so a paid "restore old versions" tier is cheap to add.
 - **Database HA**: primary + standby + read replicas; separate read path (replicas + metadata service + CDN) from the write path since read traffic dominates.

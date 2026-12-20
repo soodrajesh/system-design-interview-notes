@@ -61,6 +61,15 @@ A celebrity tweet makes millions request one key, overloading its shard regardle
 - **Persistence:** Redis can snapshot to disk (RDB) or append to a log (AOF) to rebuild after a total power loss.
 - **Thundering herd:** when a hot key expires, thousands of misses hit the database; add **TTL jitter** or **probabilistic early recomputation** to refresh before expiry.
 
+## Notes
+
+- Note: real Redis Cluster does not use a hash ring with virtual nodes; it maps keys to 16,384 fixed hash slots (CRC16) that are assigned to masters and migrated between them. The ring is the general technique (Dynamo, Cassandra, Memcached clients). Also, since Redis 6 network I/O can use extra threads, but command execution is still single-threaded; Memcached, by contrast, is multi-threaded.
+
 ## Related entries
 
 [17 URL shortener](../17-url-shortener/) and [03 Spotify](../03-spotify/) (cache layers in practice), [18 Rate limiter](../18-rate-limiter/) (Redis sharding and Lua atomicity), [20 Web crawler](../20-web-crawler/).
+
+## Today (2026)
+
+- Valkey (the Linux Foundation fork of Redis 7.2) is the default managed engine on AWS (ElastiCache/MemoryDB) and others; Redis 8 returned to an OSI-approved licence option (AGPLv3) after the 2024 licence change.
+- Both now offload socket I/O to multiple threads (Valkey 8, Redis 8) while keeping single-threaded command execution, so "single-threaded" is still the right model for correctness reasoning.

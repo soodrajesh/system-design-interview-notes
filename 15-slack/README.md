@@ -22,7 +22,7 @@ Related events listed but not designed: typing indicator, read receipts, presenc
 
 | | |
 |---|---|
-| Scale | 1B users (clarify daily vs monthly active), ~100k concurrent chats, ~12k QPS |
+| Scale | 1B users (clarify daily vs monthly active), ~100k concurrent chats, ~12k QPS. Note: 12k QPS is low for 1B users (even 1B DAU × 10 messages/day averages ~115k/s), so treat it as the source's illustrative figure and re-derive if asked |
 | Latency | < 200 ms per message (beyond 200 ms users notice; above 500 ms fall back to batching) |
 | CAP | Partitions are unavoidable, so choose CP or AP. Chat = **availability over consistency**; financial/health data would choose consistency |
 | Durability | Persist messages for audit/complaints and disaster recovery (RPO/RTO) |

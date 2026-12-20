@@ -39,7 +39,7 @@
 
 ### 1. Time-series storage and compression (Gorilla, from Facebook)
 
-Raw 64-bit timestamps and floats at 10M points/s would be petabytes in days. Time series are predictable:
+Raw 64-bit timestamps and floats at 10M points/s would be huge. Time series are predictable:
 
 - **Delta-of-delta for timestamps.** Readings at fixed intervals have constant deltas (10, 10, 10, then 12), so the delta of deltas is 0, 0, 2…; zeros store as single bits. Keep one raw base timestamp.
 - **XOR encoding for values.** Consecutive values differ little, so XOR with the previous float leaves leading and trailing zeros; store only the meaningful middle bits (and a repeat costs almost nothing).
@@ -61,4 +61,10 @@ A series is metric name + tag set. A mis-tagged service (user id or UUID on ever
 ## Notes
 
 - Compare with Hello Interview's framing: alerts within a minute are sensible because many alerts are on moving averages; they also note some metrics (e.g. time since last order) can be designed to fire almost instantly.
+- Note: the arithmetic behind the compression motivation is smaller than "petabytes in days": 10M points/s × 16 B (8 B timestamp + 8 B value) is 160 MB/s, about 14 TB/day, or roughly 5 PB/year raw. Still far too much to store uncompressed, and ~12× Gorilla compression brings it to about 1.2 TB/day.
 - Related entries: [21 Ad click aggregator](../21-ad-click-aggregator/) (Flink windows, replay, reconciliation) and [18 Rate limiter](../18-rate-limiter/) (quota and 429).
+
+## Today (2026)
+
+- OpenTelemetry (OTLP) is the default instrumentation and wire format for ingestion; Prometheus 3.x accepts OTLP natively.
+- New builds usually put object storage (S3) under the TSDB (Mimir, Thanos, VictoriaMetrics) rather than running Cassandra/HBase for raw series.

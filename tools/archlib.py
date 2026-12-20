@@ -1,7 +1,7 @@
 """Tiny SVG architecture-diagram library (AWS-reference-architecture style).
 
 Nested boundary boxes, colour-coded service tiles with a glyph, orthogonal connectors and numbered
-flow badges. No dependencies: it writes plain SVG. Used by docs/diagrams/architecture.py.
+flow badges. No dependencies: it writes plain SVG. Used by tools/lanes.py and the per-entry architecture.py files.
 """
 
 from __future__ import annotations

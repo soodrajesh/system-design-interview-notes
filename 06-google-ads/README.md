@@ -67,7 +67,8 @@ Cache sizing: 100k product types × 25 ads × 1 KB ≈ **2.5 GB**.
 1. **Vague queries ("gifts for a 10 year old"):** tagging ads with every phrase duplicates data and cannot predict queries; instead a **context ML service** maps the query to product types (toy, comic book, stationery); search reads each type's top-N and merges in memory.
 2. **No results (e.g. "pencil"):** return nothing.
 3. **Cold start / starvation:** give new ads a default score **above the current maximum** for their product type so new sellers get exposure.
-4. **Millions of clicks per minute:** Kafka with N partitions, a pool of consumer instances each owning a fixed set of partitions (e.g. 2:1 mapping, 10 partitions → 5 processors), with a primary and secondaries and ZooKeeper-style failover. Key by ad id so per-ad ordering holds.
+4. **Millions of clicks per minute:** Kafka with N partitions, a pool of consumer instances each owning a fixed set of partitions (e.g. 2:1 mapping, 10 partitions → 5 processors), with a primary and secondaries and ZooKeeper-style failover.
+   - Note: Kafka consumer groups already handle partition assignment and failover via group rebalancing; Kafka 4.x also dropped ZooKeeper (KRaft), so no separate failover layer is needed for consumers. Key by ad id so per-ad ordering holds.
 5. **Correctness of scores (exactly-once effect):** a crash after the DB write but before the Kafka offset commit would replay the batch and double-count. Store the last applied `message_offset` on each ad; skip any click event whose offset is ≤ the stored one.
 6. Left as an exercise: heavy write load on a single hot product type (e.g. a new iPhone launch).
 
@@ -82,3 +83,8 @@ Cache sizing: 100k product types × 25 ads × 1 KB ≈ **2.5 GB**.
 - Lead the interview yet stay collaborative: two or three explicit check-ins.
 - A mature, extensible solution, with 2-3 genuine deep dives, and something the interviewer learns.
 - Time management, product mindset, ambiguity resolution, back-of-envelope maths that actually drives the design, at least 4-5 trade-offs, and breadth (monitoring, deployment, security, cost).
+
+## Today (2026)
+
+- Ad retrieval and ranking are mostly learned: query/ad embeddings with ANN retrieval, then predicted CTR/conversion models (bid x pCTR in an auction), not a fixed +5 per click.
+- LLMs now map vague queries ("gifts for a 10 year old") to products and intents, replacing a hand-built product-type classifier.

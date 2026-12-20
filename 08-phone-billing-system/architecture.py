@@ -24,7 +24,7 @@ lanes = [
             ("Bill generation\nservice", "pipeline", "dev", "PDF · email · printed mail"),
             ("Customer", "user", "actor", "views / pays bill")],
   "edges": [(0, "read", "Portal reads bill documents; payment itself is out of scope"),
-            (1, "", "Bill-generation service renders each bill as PDF / email / physical mail"),
+            (1, "", "Portal and bill-generation service are parallel consumers of the Billing DB (drawn in a row for layout); the latter renders each bill as PDF / email / physical mail"),
             (2, "deliver", "Customer receives and pays; paid-state can be written back to the customer DB")]},
 ]
 build(os.path.join(os.path.dirname(__file__), "architecture.svg"), "Design a phone company billing system",

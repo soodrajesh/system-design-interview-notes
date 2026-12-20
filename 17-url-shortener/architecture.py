@@ -7,7 +7,7 @@ lanes = [
   "nodes": [("Client", "user", "actor", "POST /urls\n(long url, alias?, expiry?)"),
             ("API gateway / LB", "lb", "network", "auth · rate limit"),
             ("Write service\n(horizontally scaled)", "run", "compute", "validate · pick code"),
-            ("Redis counter", "key", "security", "INCR; each instance leases\n1,000 ids at a time"),
+            ("Redis counter", "key", "data", "INCR; each instance leases\n1,000 ids at a time"),
             ("Postgres", "db", "data", "short_code PK (unique) →\nlong_url, expires_at, ...")],
   "edges": [(0, "shorten", "Client submits a long URL, optionally a custom alias and expiry"),
             (1, "", "Routed to any write-service instance"),

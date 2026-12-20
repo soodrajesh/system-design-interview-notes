@@ -17,7 +17,7 @@
 | Users | 1B active, ~200M daily, ~100M tweet per day, ~200 followers on average (20 used for fan-out maths) |
 | Tweet size | ≤ 280 chars (text is small); ~200 KB average including media |
 | Writes | 100M ÷ 86,400 ≈ **1.2k/s**, peak ×5-10 = **6-12k/s** |
-| Fan-out | ~12k/s × 20 followers ≈ **~100k timeline inserts/s** |
+| Fan-out | ~12k/s × 20 followers ≈ **~100k timeline inserts/s** as stated. Note: 12k × 20 = 240k/s at peak (≈24k/s average); either way the order of magnitude is 10⁵ at peak |
 | Storage | 100M × 200 KB = **20 TB/day** (the video states 10 TB/day, which is a slip) |
 
 ## API
@@ -70,3 +70,8 @@ He settled on tweet id, possibly with double hashing.
 - Pub/sub (Kafka) to decouple publishing from processing was called out as a good decision.
 - Walk the diagram a second time out loud; it catches things you missed.
 - Finish with corner cases: uneven traffic from popular users, and the DB as the usual bottleneck, with several approaches and their trade-offs.
+
+## Today (2026)
+
+- Home timelines are now typically ranked, not just reverse-chronological: fan-out supplies in-network candidates, then an ML ranker (often embedding-based retrieval for out-of-network "For You" content) orders them.
+- Redis timelines would hold candidate tweet ids; ranking and ad insertion happen in the timeline service at read time.

@@ -74,3 +74,8 @@ Left for more time: feed ranking algorithms (activity signals and more), the sha
 - Estimate DAU, QPS, bandwidth and storage, and note whether the system is read- or write-heavy.
 - Introduce helper tables (like `user_activity`) when a feature needs them.
 - Build one API flow at a time, start to finish.
+
+## Today (2026)
+
+- Feed and Reels ranking is now typically ML-driven: embedding-based candidate retrieval (follows plus recommended content) followed by learned ranking, rather than a followee-only, mostly chronological merge. The pre-built cache and celebrity read-time merge still apply to the follow-graph part.
+- Photo search is commonly semantic (image/text embeddings with a vector index) rather than title-only keyword search.

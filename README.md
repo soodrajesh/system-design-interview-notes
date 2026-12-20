@@ -1,6 +1,6 @@
 # System design interview notes
 
-Notes and architecture diagrams from system design interview material: the [IGotAnOffer: Engineering](https://www.youtube.com/@IGotAnOffer-Engineering/videos) YouTube channel (entries 01-16) [Hello Interview](https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly) written breakdowns (entries 17-22), and [TechPrep](https://www.youtube.com/@TechPrepYT) videos (entries 23-26). See [ROADMAP.md](ROADMAP.md) for what is planned next. Each folder covers one video or article: a README with scope, estimates, API/data model, components and the reasoning given for them, deep dives, and what the coach said about interview technique, plus an architecture diagram (`architecture.png`, source in `architecture.py`).
+Notes and architecture diagrams from system design interview material: the [IGotAnOffer: Engineering](https://www.youtube.com/@IGotAnOffer-Engineering/videos) YouTube channel (entries 01-16) [Hello Interview](https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly) written breakdowns (entries 17-22), [TechPrep](https://www.youtube.com/@TechPrepYT) videos (entries 23-26), and original design notes with no single source (entries 27-31: notification system, RAG assistant, agent platform, LLM serving, proximity service). See [ROADMAP.md](ROADMAP.md) for what is planned next. Each folder covers one video or article: a README with scope, estimates, API/data model, components and the reasoning given for them, deep dives, and what the coach said about interview technique, plus an architecture diagram (`architecture.png`, source in `architecture.py`).
 
 These are my own summaries written from the video transcripts. All credit for the designs and commentary goes to the interviewees and IGotAnOffer; follow the links to watch the originals. This repository is not affiliated with IGotAnOffer.
 
@@ -31,6 +31,11 @@ These are my own summaries written from the video transcripts. All credit for th
 | 24 | [Metrics monitoring and alerting](24-metrics-monitoring/) | TechPrep | Gorilla compression, Flink alert rules via CDC, tiered rollups, cardinality limits |
 | 25 | [Digital wallet (Cash App)](25-digital-wallet/) | TechPrep | double-entry ledger, sorted-lock deadlock avoidance, saga + transactional outbox, reconciliation |
 | 26 | [Distributed cache (Redis)](26-distributed-cache/) | TechPrep | consistent hashing with virtual nodes, event loop + epoll, gossip failover, key salting |
+| 27 | [Notification system](27-notification-system/) | original notes | per-channel priority queues, idempotency key, backoff + DLQ, preferences |
+| 28 | [Enterprise RAG assistant](28-rag-assistant/) | original notes | chunk + embed + hybrid search, ACL-filtered retrieval, citations, evals |
+| 29 | [AI agent platform](29-agent-platform/) | original notes | tool gateway, sandbox, resumable run log, step/cost budgets, prompt-injection limits |
+| 30 | [LLM serving platform](30-llm-inference-gateway/) | original notes | token quotas, continuous batching, prefix cache, fallback routing, queue-based autoscaling |
+| 31 | [Proximity service](31-proximity-service/) | original notes | geohash + neighbours, in-memory moving objects, hot-cell caching |
 
 ## Interview technique videos
 
@@ -53,7 +58,7 @@ These are my own summaries written from the video transcripts. All credit for th
 
 ## Notes on accuracy
 
-Entries 17-21 summarise Hello Interview's written articles (not their videos) and credit them as the source; entries 23-26 come from TechPrep video transcripts. Where Hello Interview's page for a topic is Premium-only, only the public outline is cited. Where a spoken calculation in a video was inconsistent, the README states the corrected figure and says so (for example the Instagram storage estimate, the Twitter storage estimate, the recommendation-system event rate, and the phone-billing monthly call count). Architectures are as described in each video, not how the real companies build these systems.
+Entries 27-31 are my own design notes written from general knowledge, not summaries of a source, so treat them as one reasonable answer rather than a reference. Entries 17-21 summarise Hello Interview's written articles (not their videos) and credit them as the source; entries 23-26 come from TechPrep video transcripts. Where Hello Interview's page for a topic is Premium-only, only the public outline is cited. Where a spoken calculation in a video was inconsistent, the README states the corrected figure and says so (for example the Instagram storage estimate, the Twitter storage estimate, the recommendation-system event rate, and the phone-billing monthly call count). Architectures are as described in each video, not how the real companies build these systems.
 
 ## Regenerating the diagrams
 
@@ -62,6 +67,6 @@ python3 -m venv .venv && .venv/bin/pip install playwright
 PY=.venv/bin/python tools/build.sh 03-spotify     # writes architecture.svg and architecture.png
 ```
 
-`tools/lanes.py` lays out each flow as a horizontal lane of service tiles; `tools/archlib.py` is a small dependency-free SVG library; `tools/render.py` renders the SVG to PNG with headless Chrome.
+`tools/lanes.py` lays out each flow as a horizontal lane of service tiles; `tools/archlib.py` is a small dependency-free SVG library; `tools/render.py` renders the SVG to PNG with headless Chrome (needs Google Chrome installed). Keep diagrams to 2-3 lanes of at most 5-6 tiles, with tile text under ~3 short lines.
 
 Not covered from the IGotAnOffer channel (behavioural, résumé, salary, leadership, compilation): the channel also has talks on Googleyness, CTO/leadership interviews, résumé review and salary negotiation, which are not system designs.

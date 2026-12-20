@@ -63,3 +63,8 @@ Start simple (posted date, click count, same for every user), then add personali
 - Justify each data store with an example of what goes in it, plus its scale (read-heavy vs. write-light).
 - For the refinement phase pick the components that benefit most (caches, replication) and be ready for sizing questions with actual numbers.
 - If the interviewer pushes beyond the problem, brainstorm at a high level instead of getting lost in details.
+
+## Today (2026)
+
+- Job retrieval is commonly hybrid: Elasticsearch/OpenSearch keyword and filter matching combined with embedding (vector) retrieval of jobs and member profiles, then a learned re-ranker.
+- LLMs handle natural-language queries ("remote data roles near me, no relocation") by rewriting them into structured filters, and power job-fit explanations and assistants.

@@ -41,4 +41,10 @@
 ## Notes
 
 - The video is TechPrep's and is framed as interview prep; the numbers (200 ms, 50k bursts) are the stated requirements, not measurements.
+- Note: visibility timeouts and receipt handles are SQS semantics. RabbitMQ has no visibility timeout (unacked messages are requeued when the consumer's channel closes or its ack timeout expires) and Kafka has no per-message ack (consumers commit offsets), so step 3 of the deep dives assumes an SQS-style queue or equivalent redelivery logic.
 - The same building blocks (Postgres source of truth, queue, visibility timeout, idempotency) reappear in [20 Web crawler](../20-web-crawler/) and [19 Ticketmaster](../19-ticketmaster/).
+
+## Today (2026)
+
+- Durable-workflow engines (Temporal Schedules) and managed schedulers (AWS EventBridge Scheduler) are the usual build-vs-buy answer; hand-rolling this is mainly an interview exercise.
+- At moderate scale, a Postgres table polled with `FOR UPDATE SKIP LOCKED` replaces the Redis timer and the queue, which removes a consistency boundary.

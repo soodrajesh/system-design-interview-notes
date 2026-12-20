@@ -54,6 +54,16 @@ State machine: created → processing → settled or failed.
 - **Real-time fraud and AML:** stream interactions to Flink for risk scoring; load completed transactions into a graph DB (e.g. Neo4j) to detect smurfing (many small accounts funnelling to one node) and freeze wallets.
 - **Offline payments (NFC/QR):** prefetch a batch of short-lived signed payment tokens into the device's secure enclave; the merchant forwards a token for asynchronous settlement.
 
+## Notes
+
+- Note: ISO 8583 is a card-network message format. Bank-account funding in the US normally goes through ACH (NACHA files) or instant rails such as RTP and FedNow, usually via an aggregator or a Stripe-style API; the adapter pattern is the same.
+
 ## Related entries
 
 [19 Ticketmaster](../19-ticketmaster/) (idempotent webhooks, refunds when a lock expires), [06 Google Ads](../06-google-ads/) (offset-based idempotency), [23 Job scheduler](../23-job-scheduler/) (at-least-once plus idempotency keys).
+
+## Today (2026)
+
+- FedNow (live since 2023) and RTP give 24/7 instant bank settlement in the US, so for supported banks funding no longer has to take days; keep the async state machine for ACH and failures.
+- These rails use ISO 20022 messages, which is also what Fedwire moved to in 2025.
+- Purpose-built ledger databases (e.g. TigerBeetle) are an alternative to hand-rolled double-entry tables in Postgres.

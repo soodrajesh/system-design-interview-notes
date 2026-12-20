@@ -48,6 +48,10 @@ Fail fast with **429** rather than queueing (queues eat memory, invite retries, 
 4. **Hot keys.** Legitimate heavy clients: client-side limiting (SDKs that honour the headers), batching, premium tiers. Abuse: auto-block after repeated violations (blocklist in one shard), upstream DDoS protection (Cloudflare, AWS Shield). Set higher per-IP limits because of NATs and shared Wi-Fi.
 5. **Dynamic rules.** Poll a config store every ~30 s (simple, delayed) or push via **ZooKeeper**/pub-sub (fast, more complexity; justified for incident response).
 
+## Today (2026)
+
+- LLM and agent APIs commonly rate-limit by **tokens per minute** (plus concurrency), not just requests, so the bucket cost per call varies with the request; the same Redis token-bucket design works with a variable decrement.
+
 ## Related reading from the same research
 
 ByteByteGo's chapter walks the same ground with leaky bucket and Redis `INCR`/`EXPIRE` counters, and the Jordan Has No Life and TechPrep videos give shorter takes (see [ROADMAP.md](../ROADMAP.md)).

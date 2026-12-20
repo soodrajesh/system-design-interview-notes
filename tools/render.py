@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render an SVG to PNG with headless Chrome (Playwright).
 
-    python3 docs/diagrams/render.py docs/img/architecture.svg docs/img/architecture.png
+    python3 tools/render.py 03-spotify/architecture.svg 03-spotify/architecture.png
 """
 
 import os

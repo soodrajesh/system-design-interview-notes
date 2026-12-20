@@ -20,6 +20,7 @@
 
 - 10B/day ÷ ~100k s/day ≈ **100k msg/s**, peak ≈ **500k/s**, doubling to ~1M/s.
 - ~10k req/s per server → ~50 API servers for sends, ~100 once reads are included, with auto-scaling.
+  - Note: 10k req/s per server gives ~10 servers at the 100k/s average; ~50 corresponds to the 500k/s peak, and ~100 adds read headroom.
 - 100 B per text message → ~**1 TB/day**, ~365 TB/year, ~**1 PB in 3 years**.
 
 ## API (REST)
@@ -68,3 +69,8 @@ Track average **and** p90/p95 latency, plus availability measured in nines.
 - Volunteer the reasoning behind a technology choice (the coach noted Mark should have given the DynamoDB justification without being asked).
 - A short detour on load-balancing strategies / consistent hashing is fine; do not spend long on it.
 - Use the last minutes to refine: Mark touched on groups, and could have earned more by returning to the locking issue.
+
+## Today (2026)
+
+- Real chat apps do not poll `GET /messages`: recipients hold a persistent connection (WebSocket or similar, plus APNs/FCM push when offline) and the server pushes messages on arrival. The polling distributor is a simplification.
+- End-to-end encryption (Signal protocol in WhatsApp) is the default expectation, so servers store ciphertext and delivery state only.

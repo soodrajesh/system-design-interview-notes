@@ -51,6 +51,12 @@ The one fat crawler does DNS + fetch + parse + link extraction, so any failure l
 
 JavaScript-heavy sites (headless browser such as Puppeteer), monitoring (CPU, queue depth, failure rates), skipping huge files with an HTTP `HEAD` and `Content-Length`, **continuous recrawling** via a URL Scheduler (by last crawl time/popularity), and **priority crawling** (multiple SQS queues or Kafka topics per priority).
 
+## Today (2026)
+
+- Crawling for LLM training is now contested: many sites block AI crawlers by name in `robots.txt` (e.g. GPTBot, CCBot, Google-Extended), so honour per-user-agent rules and identify your crawler clearly.
+- CDNs and bot-management vendors (e.g. Cloudflare) block or challenge AI crawlers by default or offer pay-per-crawl, so expect 403/429 responses and plan for opt-outs and licensing rather than assuming open access.
+- Training-data pipelines usually add quality filtering and near-duplicate detection (MinHash/SimHash) on top of the exact-hash dedup described above.
+
 ## Expected at each level (from the article)
 
 - **Mid:** the data flow, a simple working crawler, basics of politeness.

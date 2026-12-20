@@ -18,7 +18,7 @@ lanes = [
  {"name": "BOOK  ·  consistency first, no double booking", "color": "#d93025",
   "nodes": [("Client", "user", "actor", "pick a seat"),
             ("Booking service", "run", "compute", "POST /bookings"),
-            ("Redis lock", "key", "security", "SET ticketId userId NX EX 600\nauto-expires; sorted set drives\nseat map greying"),
+            ("Redis lock", "key", "security", "SET ticketId userId NX EX 600\n+ sorted set for seat map"),
             ("Postgres", "db", "data", "booking = in-progress;\nticket sold only on confirm (OCC)"),
             ("Stripe", "money", "ops", "tokenised card, PaymentIntent,\nwebhook"),
             ("Webhook handler", "bolt", "compute", "idempotent: tx marks ticket\nsold + booking confirmed")],

@@ -18,7 +18,7 @@
 | Users | 2B total, **500M daily active** |
 | Views | 500M × 5 videos/day = **2.5B views/day**, a read-heavy system |
 | Uploads | 100M creators × 2 videos = **200M uploads/day** |
-| Storage | 200M × ~100 MB = **~20 PB/day** (20,000 TB). Hence blob storage and compression |
+| Storage | 200M × ~100 MB = **~20 PB/day** (20,000 TB). Hence blob storage and compression. Note: 100M creators uploading twice a day is far above reality (YouTube receives on the order of hundreds of hours of video per minute); at this assumed rate 20 PB/day is ~7 EB/year, so treat it as a deliberately extreme upper bound |
 
 The coach's remark: tie the numbers to the design choices explicitly (e.g. blob storage *because* of media volume), and aim to spend about 5 minutes on clarification.
 
@@ -79,3 +79,8 @@ Load balancing, queues, replicas of services, read replicas, multiple CDNs, and 
 - A simple high-level diagram is fine, but add the data stores; discuss API endpoints either right after the estimates or later.
 - When you choose a technology, mention the alternative (SQL vs NoSQL) and where it would fit better.
 - Respond to the interviewer's probing questions without losing the thread; the replication story (leader/follower, queues) was called out as good.
+
+## Today (2026)
+
+- Delivery codecs have moved on: AV1 (and HEVC/VP9) renditions are now standard in the transcoding ladder alongside H.264, usually with per-title encoding, trading heavy transcode compute for lower storage and bandwidth. ABR is usually DASH or HLS over CDN-cached segments.
+- Search and recommendations are embedding-based (semantic retrieval plus learned ranking), not just a keyword to video-id map.

@@ -56,6 +56,11 @@ His philosophy: **start simple, trace one request end to end, and let the bottle
 - **Unhappy paths / graceful degradation.** Cold start, logged-out user, cache not updating, feature store empty: fall back to **contextual signals** (category of the current page, device type, geolocation, trending or weather-appropriate items).
 - **Testing ML in production.** Offline metrics are not enough: **A/B test** the old vs new model with traffic splitting and group labelling in logs. Track **business metrics** (click-through, purchase attribution) by joining recommendation logs with later clicks. Do not get pulled into designing another whole system while discussing this.
 
+## Today (2026)
+
+- The embedding + nearest-neighbour design is now the default retrieval stage (two-tower models, managed vector indexes), followed by a learned ranker.
+- Teams increasingly add LLM-based components: LLM-generated item/query embeddings, sequence models over user history, and LLM re-ranking or explanations on a small candidate set (latency and cost limit it to the final stage).
+
 ## Closing patterns he calls out
 
 - Present both a **precomputed** side and a **fast request-serving** side, and both **offline batch** and **real-time** pipelines.

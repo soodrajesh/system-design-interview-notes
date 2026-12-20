@@ -12,7 +12,7 @@ lanes = [
             (1, "", "Load balancer pulls traffic onto the company's own low-latency network, spreads load, survives node loss"),
             (2, "route by city", "Request metadata (location) selects the city's shard; each city has its own servers and data boundary")]},
  {"name": "INSIDE A CITY  ·  three differently-scaled paths", "color": "#00897b",
-  "nodes": [("Read path\nfleet", "run", "compute", "snapshot of available cars\neventually consistent · 5-100 nodes"),
+  "nodes": [("Read path\nfleet", "run", "compute", "available-cars snapshot\neventual · ~5-15 nodes"),
             ("Ride-data path\n(per-ride)", "pipeline", "compute", "location beacons / 5 s\nsharded by ride id · 10k+ QPS"),
             ("Write path\n(source of truth)", "shield", "security", "ride state machine\nsynchronised · <1k writes/s"),
             ("Consensus group", "key", "data", "3 or 5 nodes · leader election\none driver ↔ one rider")],

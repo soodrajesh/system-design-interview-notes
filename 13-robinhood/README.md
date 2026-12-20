@@ -55,3 +55,8 @@ A service behind a load balancer using **consistent hashing** (a user's position
 - He did not start drawing until about 30 minutes in (normally you want to draw after ~20), but the discussion gave a solid foundation. Another interviewer might have wanted earlier visuals.
 - Splitting the system into three layers that scale independently while limiting client load was a smart decision.
 - Fault tolerance could have been probed more.
+
+## Today (2026)
+
+- Equities settle T+1 (US, since May 2024), and many brokers offer near-24-hour trading on selected stocks, so the price pipeline has no long overnight quiet period.
+- Real brokers usually take NBBO from the consolidated SIP feed (or a vendor) rather than computing it from every exchange's direct feed; computing it yourself is the HFT-style approach discussed here.

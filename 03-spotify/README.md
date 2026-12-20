@@ -36,6 +36,7 @@ The coach pointed out the *why* should be said up front, not after being asked.
 
 1. **Find:** app → load balancer → web server → SQL query on the metadata DB → list of songs. Audio is never touched.
 2. **Play:** app → web server → look up `audio_link` → read the ~5 MB MP3 from S3 into server memory → stream chunks to the app. Reading it fully first avoids stalls mid-stream and avoids a long-lived WebSocket to the database tier.
+   - Note: in practice audio is served as ranged/segmented HTTP (or adaptive-bitrate streams) straight from the CDN/object store; web servers do not need to buffer whole files. S3 already replicates internally, so the "3x" is about cross-region copies, not extra durability.
 
 ## Bottleneck: a hot song
 
@@ -64,3 +65,8 @@ Replication is for availability *and* locality. Place replicas of regionally pop
 - Walk a use case end to end to find bottlenecks (this is how the hot-song problem surfaced).
 - Be honest about the limits of your knowledge (load balancing, CDN internals).
 - Finish by tying back to requirements and thinking one dimension bigger (geo-aware placement).
+
+## Today (2026)
+
+- Search is typically hybrid: lexical matching plus embedding-based retrieval, with LLM-assisted query understanding (e.g. natural-language prompts such as "music for a rainy run").
+- Playback uses adaptive-bitrate codecs (Ogg Vorbis/AAC/lossless tiers) with the client prefetching the next tracks, rather than fixed 128 kbps MP3s.
