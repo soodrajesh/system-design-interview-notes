@@ -40,4 +40,4 @@ build(os.path.join(os.path.dirname(__file__), "architecture.svg"), "Design a met
       "Datadog / Prometheus style · Kafka buffer · Gorilla compression · Flink alerting · tiered rollups", lanes,
       notes=["Scale: 10M+ data points/s, sub-second dashboard queries over days, alerts within seconds, extreme storage efficiency",
              "Cardinality: a series = metric name + tag combination; a bad tag like user_id creates billions of series. Quota per tenant (e.g. 100k active series) and a 429 circuit breaker",
-             "Sharding: Kafka and TSDB sharded by hash(tenant id, metric name) so one metric lands on one node and aggregation stays local"])
+             "Sharding (video): Kafka and TSDB sharded by hash(tenant id, metric name) so aggregation stays local; a very large metric can become a hot spot (see README)"])

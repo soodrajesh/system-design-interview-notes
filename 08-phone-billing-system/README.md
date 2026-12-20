@@ -34,7 +34,8 @@ Non-functional: scalability, availability, performance, security. Not real-time 
 
 - **Billing DB = NoSQL document store.** Each bill is a self-contained blob per customer per month, easy to scale and to render straight into a PDF.
 - **Sharding the call records** (the biggest data set): by **phone number**. Area code gives geographic locality; subdivide big area codes by exchange (next three digits) and merge sparse ones into one shard. Where numbers have no geography (e.g. UK mobiles) **hash the whole number**. Questions from the interviewer: uneven shard sizes and area codes not existing in Europe.
-- **Scaling the billing service:** an **orchestrator** estimates the day's workload (number of bills due), fills a **queue** of bills to generate, and **elastic workers** drain it; scale workers with queue depth. Sizing is found empirically. Whether 24 h is a hard or soft target decides how aggressive scaling must be. One billing service instance per shard group (e.g. per area code) keeps reads local.
+  Note: shard on the **calling (originating) number**, because that is the number that gets billed. Area-code locality is only a convenience: with number portability and mobile numbers, an area code no longer tells you where the customer is.
+- **Scaling the billing service:** an **orchestrator** estimates the day's workload (number of bills due), fills a **queue** of bills to generate, and **elastic workers** drain it; scale workers with queue depth. Sizing is found empirically (see the throughput numbers in the extra section below). Whether 24 h is a hard or soft target decides how aggressive scaling must be. One billing service instance per shard group (e.g. per area code) keeps reads local.
 
 ## Follow-up questions
 
@@ -50,3 +51,61 @@ Non-functional: scalability, availability, performance, security. Not real-time 
 - Do a self-check against the original requirements.
 - Stay on firm ground, and admit gaps honestly (Tim did not name a specific queue/service-bus product). For a security-focused role, expect to go deeper on security.
 - At large companies the role or team may be unclear, so ask the recruiter what to prepare.
+
+## Extra depth (my additions, not from the video)
+
+### Data examples
+
+A **CDR** (call detail record, the telecom word for one call record):
+
+```
+{"cdr_id":"c_91f3","from":"+14155550101","to":"+442071234567","start":"2026-11-14T09:02:11Z","duration_s":263,"type":"intl","source_switch":"sw-sfo-3"}
+```
+
+One bill document (money kept as integer cents, never floats):
+
+```
+{"bill_id":"b_5521-2026-11","customer_id":"cu_5521","cycle":["2026-10-13","2026-11-12"],"plan":"budget-v3",
+ "lines":[{"number":"+14155550101","calls":300,"minutes":1200,"overage_cents":400}],
+ "base_cents":3000,"tax_cents":272,"total_cents":3672,"generated_at":"...","version":1}
+```
+
+### Worked example and throughput
+
+Plan: $30 base, 1,000 minutes included, $0.02 per extra minute. The customer made 300 calls averaging 4 minutes = 1,200 minutes. Overage = 200 min x 2 cents = 400 cents. Subtotal $34.00; at 8% tax (example rate) $3,400 + 272 = **$36.72**.
+
+| Item | Math | Result |
+|---|---|---|
+| Bills per day (staggered cycles) | 50M / 30 | ~1.7M/day, ~19/s |
+| Skewed day (say 10x the average, e.g. many plans start on the 1st) | 17M bills / 86,400 s | ~200/s |
+| Data read per bill | 300 CDRs x ~100 B | ~30 KB |
+| Daily read volume | 1.7M x 30 KB | ~50 GB/day |
+| CDR storage | 500M x ~100 B | ~50 GB/day, ~18 TB/year |
+
+The compute is small. The hard parts are **correctness** and **finding 300 rows in billions**, which is why CDRs are indexed by `(from_number, start_time)`. A 24 h window is generous: a few hundred workers at ~1 bill/s each would finish in minutes.
+
+### Correctness issues the video did not cover
+
+- **Idempotency:** a worker can crash mid-bill and the job be retried. Key each bill by `(customer_id, cycle)` and write it with "insert if absent", so a retry cannot create a second bill.
+- **Late CDRs:** records from roaming partners can arrive days after the call. Either hold the cycle open for a grace period before billing, or bill the late call in the next cycle.
+- **Plan changes mid-cycle:** rate each call with the plan that was active when it was made, so keep plan history with effective dates.
+- **Time zones:** define the cycle boundary in one zone (UTC or the customer's billing zone) and store CDR times in UTC.
+- **Corrections:** never edit an issued bill. Issue a credit or adjustment line on the next bill (`version` or a new document).
+- **Money type:** integer cents (or a decimal type). Floating point gives wrong totals.
+- **Ledger vs document store:** the document store suits the bill as a read-only snapshot. The record of what a customer owes and has paid is a ledger and needs transactions, so it usually sits in a relational database.
+
+### Failure modes
+
+| What breaks | Effect | Mitigation |
+|---|---|---|
+| Worker dies mid-bill | one bill missing | queue visibility timeout re-delivers; idempotent write |
+| Orchestrator dies | no new jobs queued | standby orchestrator; alarm if "bills due" minus "bills done" is not shrinking |
+| Call DB shard down | bills for those numbers stall | replica takes over; retry later within the 24 h window |
+| Poison record (bad CDR) | the same bill fails forever | dead-letter queue, alert, bill the rest and flag the customer |
+| Duplicate CDR from the switch | customer charged twice | dedupe on `cdr_id` when ingesting |
+
+### What is expected at each level
+
+- **Mid:** gets calls/month and bills/month right, proposes a batch job reading two databases.
+- **Senior:** sizes the load per day, shards by number, adds queue plus workers, discusses idempotency and availability.
+- **Staff+:** late and duplicate CDRs, plan history, ledger consistency, audit and regulatory retention, backfills and re-rating.

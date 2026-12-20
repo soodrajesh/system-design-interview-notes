@@ -29,14 +29,14 @@ Already covered: Drive, WhatsApp/Slack, Spotify, TikTok/Instagram/Twitter feeds,
 | ✅ 4 | **Distributed job scheduler** | Leasing, retries, at-least-once vs exactly-once, time-based triggers | Hello Interview, TechPrep |
 | ✅ 5 | **Metrics monitoring and alerting** | Time-series storage, downsampling, alert evaluation | TechPrep, ByteByteGo |
 | ✅ 6 | **Proximity service** (Yelp / DoorDash) | Geohash vs quadtree, location updates over WebSockets | Gaurav Sen, ByteByteGo |
-| 7 | **Typeahead / autocomplete** | Trie vs prefix index, ranking, caching, update pipeline | ByteByteGo, Jordan |
-| 8 | **Collaborative editor** (Google Docs) | OT vs CRDT, presence, real-time updates | Hello Interview |
+| ✅ 7 | **Typeahead / autocomplete** | Trie vs prefix index, ranking, caching, update pipeline | ByteByteGo, Jordan |
+| ✅ 8 | **Collaborative editor** (Google Docs) | OT vs CRDT, presence, real-time updates | Hello Interview |
 | 9 | **Distributed message queue** (Kafka-like) | Partitioning, replication, consumer groups, ordering, delivery semantics | TechPrep, Jordan |
 | 10 | **Key-value store** (Dynamo-style) | Quorum reads/writes, gossip, vector clocks, anti-entropy | ByteByteGo |
 | 11 | Top-K / leaderboard, online auction, hotel booking, Tinder, online judge | Common variants that reuse the patterns above | Hello Interview |
 | ✅ 12 | **LLM / RAG / agent system design** | Increasingly asked; vector stores, evaluation, cost and latency | Hello Interview, ByteByteGo (AI content) |
 
-Done in entries 23-26 (TechPrep) and 27-31 (original notes: notification, RAG, agents, LLM serving, proximity). Several of the Hello Interview pages for these problems are Premium-only, so they are linked for their public outline but not summarised.
+Done in entries 23-26 (TechPrep) and 27-43 (original notes: notification, RAG, agents, LLM serving, proximity, ChatGPT-style service, assistant memory, code review bot, document pipeline, voice assistant, ad CTR, feed ranking, search ranking, fraud detection, moderation, Google Docs, typeahead). Still open: distributed message queue, Dynamo-style key-value store, leaderboard/top-K, online auction, hotel booking, ML experiment platform. Several of the Hello Interview pages for these problems are Premium-only, so they are linked for their public outline but not summarised.
 
 ## Technique notes to add
 

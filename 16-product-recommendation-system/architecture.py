@@ -13,7 +13,7 @@ lanes = [
   "edges": [(0, "", "Request carries a pseudonymised user key, context (current item/page) and pagination; gateway routes it to the serverless orchestrator"),
             (1, "lookup", "Cache hit returns precomputed recommendations immediately"),
             (2, "miss", "On a miss, fetch the user's online feature vector (recent behaviour, <5 min fresh)"),
-            (3, "similar items", "Dot-product / nearest-neighbour search finds items similar to what the user viewed or bought"),
+            (3, "similar items", "Approximate nearest-neighbour search (dot-product similarity over an index) finds items similar to what the user viewed or bought"),
             (4, "candidates", "Ranker orders candidates, applies deterministic filters; result goes back to the user and into the cache")]},
  {"name": "NEAR-REAL-TIME PIPELINE  ·  keeps the online feature store fresh", "color": "#00897b",
   "nodes": [("Clickstream /\norder events", "globe", "network", "views · carts · purchases ·\nreturns"),

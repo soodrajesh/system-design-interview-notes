@@ -21,7 +21,7 @@ lanes = [
             ("Job seeker", "user", "actor", "ranked page of jobs")],
   "edges": [(0, "candidates", "Candidate ids go to the ranking service"),
             (1, "score", "Ranking asks the personalization model for a relevance score per job (applying to a company is a strong signal, a view a weak one)"),
-            (2, "top-N ids", "If personalization fails, ranking degrades to simple rules (newest first) instead of failing the request"),
+            (2, "top-N ids", "Top-N ids come back with personalised scores; if personalization fails, ranking degrades to simple rules (newest first) instead of failing"),
             (3, "decorate", "Service fetches full job details by id from the NoSQL jobs store and returns the ranked page")]},
  {"name": "EMPLOYER WRITE PATH  ·  keeps search index in sync", "color": "#00897b",
   "nodes": [("Employer", "user", "actor", "create · update · delete"),

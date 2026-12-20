@@ -12,7 +12,7 @@ lanes = [
             ("Vector + keyword index", "db", "data", "chunks · vectors · ACLs")],
   "edges": [(0, "sync", "Connectors pull changes incrementally and delete removed documents so stale answers disappear"),
             (1, "chunks", "Documents are split into overlapping chunks; each keeps source, owner and permission metadata"),
-            (2, "embed", "Chunks are embedded in batches; re-embed only changed chunks")]},
+            (2, "embed", "Chunks are embedded in batches (and also written to the keyword index); re-embed only changed chunks")]},
  {"name": "ANSWER (online)", "color": "#1a73e8",
   "nodes": [("User", "user", "actor", "asks a question"),
             ("Chat service", "run", "compute", "auth · history ·\nguardrails"),
@@ -26,5 +26,5 @@ lanes = [
 ]
 NOTES = ["Permissions are enforced at retrieval time (filter on ACL metadata), never by trusting the model to withhold text",
          "Quality levers in order: chunking, hybrid search, reranking, then model choice; measure with a fixed question set (recall@k, groundedness)",
-         "Cost and latency: cache frequent questions, stream the answer, cap context size; retrieval is ~100 ms, generation dominates"]
+         "Cost and latency: cache frequent questions, stream the answer, cap context size; retrieve ~100 ms + rerank ~150 ms, first token ~1.2 s total, generation dominates"]
 build(os.path.join(os.path.dirname(__file__), "architecture.svg"), TITLE, SUB, lanes, notes=NOTES)

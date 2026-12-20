@@ -1,6 +1,6 @@
 # System design interview notes
 
-Notes and architecture diagrams from system design interview material: the [IGotAnOffer: Engineering](https://www.youtube.com/@IGotAnOffer-Engineering/videos) YouTube channel (entries 01-16) [Hello Interview](https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly) written breakdowns (entries 17-22), [TechPrep](https://www.youtube.com/@TechPrepYT) videos (entries 23-26), and original design notes with no single source (entries 27-31: notification system, RAG assistant, agent platform, LLM serving, proximity service). See [ROADMAP.md](ROADMAP.md) for what is planned next. Each folder covers one video or article: a README with scope, estimates, API/data model, components and the reasoning given for them, deep dives, and what the coach said about interview technique, plus an architecture diagram (`architecture.png`, source in `architecture.py`).
+Notes and architecture diagrams from system design interview material: the [IGotAnOffer: Engineering](https://www.youtube.com/@IGotAnOffer-Engineering/videos) YouTube channel (entries 01-16) [Hello Interview](https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly) written breakdowns (entries 17-22), [TechPrep](https://www.youtube.com/@TechPrepYT) videos (entries 23-26), and original design notes with no single source (entries 27-43: notification system, RAG, agents, LLM serving, proximity, ChatGPT-style service, assistant memory, code review bot, document pipeline, voice assistant, ad CTR, feed ranking, search ranking, fraud detection, content moderation, Google Docs, typeahead). See [ROADMAP.md](ROADMAP.md) for what is planned next. Each folder covers one video or article: a README with scope, estimates, API/data model, components and the reasoning given for them, deep dives, and what the coach said about interview technique, plus an architecture diagram (`architecture.png`, source in `architecture.py`).
 
 These are my own summaries written from the video transcripts. All credit for the designs and commentary goes to the interviewees and IGotAnOffer; follow the links to watch the originals. This repository is not affiliated with IGotAnOffer.
 
@@ -36,6 +36,18 @@ These are my own summaries written from the video transcripts. All credit for th
 | 29 | [AI agent platform](29-agent-platform/) | original notes | tool gateway, sandbox, resumable run log, step/cost budgets, prompt-injection limits |
 | 30 | [LLM serving platform](30-llm-inference-gateway/) | original notes | token quotas, continuous batching, prefix cache, fallback routing, queue-based autoscaling |
 | 31 | [Proximity service](31-proximity-service/) | original notes | geohash + neighbours, in-memory moving objects, hot-cell caching |
+| 32 | [ChatGPT-style conversational service](32-chatgpt-conversational-service/) | original notes | stateful conversation service around a stateless model, SSE streaming, history + memory, safety filters |
+| 33 | [AI assistant with long-term memory](33-ai-assistant-with-memory/) | original notes | episodic vs semantic memory, extract / merge / forget write path, per-turn retrieval, user-controlled deletion |
+| 34 | [AI code review bot](34-ai-code-review-bot/) | original notes | webhook + repo context retrieval, generate / filter / validate comments, incremental review, cost per PR |
+| 35 | [LLM document processing pipeline](35-llm-document-pipeline/) | original notes | OCR + layout parsing, near-duplicate dedup, PII scrubbing, resumable stages, chunk + embed |
+| 36 | [Real-time voice assistant](36-realtime-voice-assistant/) | original notes | streaming ASR → LLM → TTS, turn detection and barge-in, sub-second latency budget |
+| 37 | [Ad click prediction](37-ad-click-prediction/) | original notes | pCTR x bid auction, sparse embeddings, calibration after downsampling, delayed labels |
+| 38 | [ML feed ranking](38-ml-feed-ranking/) | original notes | candidate funnel, multi-task engagement prediction, value score, integrity and diversity re-rank |
+| 39 | [Search ranking](39-search-ranking/) | original notes | query understanding, hybrid retrieval, learning to rank, position-bias correction, NDCG |
+| 40 | [Fraud detection](40-fraud-detection/) | original notes | rules + ML in ~100 ms, streaming velocity features, late biased labels, step-up auth |
+| 41 | [Content moderation](41-content-moderation/) | original notes | hash matching, classifiers + LLM policy checks, severity x reach review queue, appeals |
+| 42 | [Google Docs collaborative editor](42-google-docs-collaborative-editor/) | original notes | OT vs CRDT, server ordering, optimistic client, op log + snapshots, presence |
+| 43 | [Typeahead / autocomplete](43-typeahead-autocomplete/) | original notes | precomputed top-K per prefix, log aggregation with decay, sub-100 ms serving, blocklists |
 
 ## Interview technique videos
 
@@ -58,7 +70,7 @@ These are my own summaries written from the video transcripts. All credit for th
 
 ## Notes on accuracy
 
-Entries 27-31 are my own design notes written from general knowledge, not summaries of a source, so treat them as one reasonable answer rather than a reference. Entries 17-21 summarise Hello Interview's written articles (not their videos) and credit them as the source; entries 23-26 come from TechPrep video transcripts. Where Hello Interview's page for a topic is Premium-only, only the public outline is cited. Where a spoken calculation in a video was inconsistent, the README states the corrected figure and says so (for example the Instagram storage estimate, the Twitter storage estimate, the recommendation-system event rate, and the phone-billing monthly call count). Architectures are as described in each video, not how the real companies build these systems.
+Entries 27-43 are my own design notes written from general knowledge plus search-result skims of public prep guides and engineering posts (each Source line says which pages were actually read), not summaries of a source, so treat them as one reasonable answer rather than a reference. Entries 17-21 summarise Hello Interview's written articles (not their videos) and credit them as the source; entries 23-26 come from TechPrep video transcripts. Where Hello Interview's page for a topic is Premium-only, only the public outline is cited. Where a spoken calculation in a video was inconsistent, the README states the corrected figure and says so (for example the Instagram storage estimate, the Twitter storage estimate, the recommendation-system event rate, and the phone-billing monthly call count). Architectures are as described in each video, not how the real companies build these systems.
 
 ## Regenerating the diagrams
 

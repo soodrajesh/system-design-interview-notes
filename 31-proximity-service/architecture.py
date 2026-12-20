@@ -16,9 +16,11 @@ lanes = [
  {"name": "MOVING OBJECTS (write-heavy)", "color": "#00897b",
   "nodes": [("Driver app", "user", "actor", "location every 5 s"),
             ("Location service", "run", "compute", "WebSocket / UDP\ningest"),
-            ("In-memory grid", "db", "data", "Redis GEO per region;\nstale entries swept")],
+            ("In-memory grid", "db", "data", "Redis GEO per region;\nstale entries swept"),
+            ("Nearby-drivers query", "filter", "compute", "GEOSEARCH BYRADIUS,\nnearest 10")],
   "edges": [(0, "update", "Frequent writes go to memory, not the main database"),
-            (1, "upsert", "Latest position only; history is optional and goes to a log")]},
+            (1, "upsert", "Latest position only (older timestamps ignored); history is optional and goes to a log"),
+            (2, "read", "A rider asks for the nearest drivers within a radius; only this region's shard is queried")]},
 ]
 NOTES = ["Static places (restaurants) change rarely: a geohash or quadtree index plus caching is enough; 100M places fit comfortably",
          "Moving objects change constantly: keep only the latest position in memory and shard by region",

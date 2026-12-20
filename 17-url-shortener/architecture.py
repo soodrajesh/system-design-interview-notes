@@ -28,4 +28,4 @@ build(os.path.join(os.path.dirname(__file__), "architecture.svg"), "Design a URL
       "Counter + base62 codes · cache-heavy redirects · split read and write services · 302 redirects", lanes,
       notes=["Scale: 1B URLs, 100M DAU × 5 redirects ≈ 5.8k/s average, ~600k/s with a 100x spike allowance; ~100k new URLs/day ≈ 1 write/s",
              "Storage: ~500 B/row × 1B = ~500 GB, fits one modern SSD-backed Postgres (replicate for HA; shard only if needed)",
-             "Multi-region: give each region a disjoint counter range. A few skipped counter values after a Redis failover are fine: only uniqueness matters"])
+             "Multi-region: give each region a disjoint counter range. After a Redis failover a replica may re-issue recent values: the UNIQUE key rejects duplicates, so retry with a fresh batch"])

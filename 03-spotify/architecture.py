@@ -15,7 +15,7 @@ lanes = [
   "nodes": [("Spotify app", "user", "actor", "tap play"),
             ("Web servers", "run", "compute", "in-memory song cache"),
             ("Metadata DB", "db", "data", "song id → audio link"),
-            ("Audio store", "bucket", "data", "S3 · ~5 MB MP3s\n3x replicated"),
+            ("Audio store", "bucket", "data", "S3 · ~5 MB MP3s\n(video: 3x copies)"),
             ("Spotify app", "user", "actor", "local song cache")],
   "edges": [(0, "play(song id)", "App asks the web server to play a song id"),
             (1, "lookup link", "Server looks up the audio link in the metadata DB"),

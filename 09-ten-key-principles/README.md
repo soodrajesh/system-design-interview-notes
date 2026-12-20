@@ -16,7 +16,7 @@ There is no architecture here; the video is about how to run the interview. The 
 | 7 | **Practise (and record yourself)** | The knowing-doing gap is real; practice builds confidence and lowers stress, "like going to the gym". Use a coach for domain feedback and anyone, even a non-engineer, for communication feedback. Review recordings. Leave enough time for a mock plus feedback. |
 | 8 | **Explain your technology choices** | Not "a database" but "SQL because the data is structured, multi-table, needs joins, and I may shard later". The interviewer is looking for judgment, and again does not have to agree. |
 | 9 | **Back-of-envelope maths, shown** | Translate "1B queries/day" to QPS using ~100,000 s/day (≈10k QPS), mention a peak factor (e.g. ×5 → 50k), estimate servers (1k req/s each → 50, plus autoscaling). Know the unit ladder (each 1,000× apart) and bits vs bytes for bandwidth (≈10 bits per byte as shorthand, 8 exactly). Calculators are fine only if you show the logic. |
-| 10 | **Master the drawing tool** | Know the tool the company uses (e.g. Excalidraw at Meta, Google Drawings at Google; ask the recruiter). You need only boxes, text and arrows. Colours, perfect connectors and grouping do not matter; you are graded on the answer, not the diagram. Moving or deleting boxes when the design changes is fine. |
+| 10 | **Master the drawing tool** | Know the tool the company uses (the video named Excalidraw at Meta and Google Drawings at Google; tools change, so ask the recruiter). You need only boxes, text and arrows. Colours, perfect connectors and grouping do not matter; you are graded on the answer, not the diagram. Moving or deleting boxes when the design changes is fine. |
 
 ## Quick checklist
 
@@ -28,3 +28,11 @@ There is no architecture here; the video is about how to run the interview. The 
 6. Justify each technology choice in a sentence.
 7. Mention (don't build) caching, tiering, replication; go deep only when asked.
 8. Walk a use case through the design to find bottlenecks, then optimise.
+
+## Today (2026)
+
+The principles above are unchanged, but the format around them has shifted. Support is mostly prep-site and candidate reports, not official company pages, so confirm with your recruiter:
+
+- Meta is reported to run a coding round with a built-in AI assistant (since late 2025), and some reports describe AI-enabled design rounds too. Google is reported to be trying similar rounds; Amazon is reported to forbid AI tools unless the interviewer says otherwise. Never use an outside AI tool unless the recruiter explicitly allows it.
+- Where AI is allowed, the same signals apply: you own the design, justify each choice and check the output. Treat tool output as a draft to verify.
+- Questions about AI systems themselves (for example a retrieval-augmented chatbot) are reported to appear more often; the same approach of scoping, estimates and trade-offs applies.

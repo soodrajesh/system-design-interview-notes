@@ -63,6 +63,8 @@ A celebrity tweet makes millions request one key, overloading its shard regardle
 
 ## Notes
 
+- Note: the video's 80% (4 of 5 keys) comes from a 5-key sample. In the long run, going from N to N-1 nodes by modulo hashing moves (N-1)/N of all keys (2 of 3 when 3 becomes 2; 3 of 4 when 3 becomes 4), versus about 1/N with consistent hashing.
+- Note: Redis does not keep a true LRU linked list. It approximates LRU (and LFU) by sampling a few random keys (`maxmemory-samples`, default 5) and evicting the worst; the hash-map plus doubly-linked-list design is the textbook version. Memcached uses a segmented LRU. Replicas in Redis Cluster serve reads only after the client sends `READONLY`, and may return stale data.
 - Note: real Redis Cluster does not use a hash ring with virtual nodes; it maps keys to 16,384 fixed hash slots (CRC16) that are assigned to masters and migrated between them. The ring is the general technique (Dynamo, Cassandra, Memcached clients). Also, since Redis 6 network I/O can use extra threads, but command execution is still single-threaded; Memcached, by contrast, is multi-threaded.
 
 ## Related entries
@@ -71,5 +73,45 @@ A celebrity tweet makes millions request one key, overloading its shard regardle
 
 ## Today (2026)
 
-- Valkey (the Linux Foundation fork of Redis 7.2) is the default managed engine on AWS (ElastiCache/MemoryDB) and others; Redis 8 returned to an OSI-approved licence option (AGPLv3) after the 2024 licence change.
+- Valkey (the Linux Foundation fork of Redis 7.2) is offered by AWS (ElastiCache/MemoryDB) and other clouds as the open-source alternative, and is widely the cheaper managed option; I could not confirm it is literally the "default" engine everywhere. Redis 8 returned to an OSI-approved licence option (AGPLv3) after the 2024 licence change.
 - Both now offload socket I/O to multiple threads (Valkey 8, Redis 8) while keeping single-threaded command execution, so "single-threaded" is still the right model for correctness reasoning.
+
+## Extra depth (my additions, not from the video)
+
+**Plain words.** *TTL* = time-to-live, after which a key disappears. *LRU* = least recently used, the first thing evicted. *Replica* = a live copy of a master. *Gossip* = nodes tell random peers what they know. *Hot key* = one key receiving a huge share of traffic. *Cache-aside* = the app checks the cache, on a miss reads the database and fills the cache.
+
+### API in practice
+```
+SET session:42 "{...}" EX 3600     # value expires in 1 hour
+GET session:42                      # -> value or (nil)
+DEL session:42
+```
+Cache-aside read: `v = GET k; if v is nil: v = db.read(k); SET k v EX 300+random(0,60)`. The random part is the TTL jitter.
+
+### Sizing
+| Item | Math | Result |
+|---|---|---|
+| Memory | 1B keys × ~300 B (key + value + ~70 B overhead) | ~300 GB; at 75% fill of 64 GB nodes = ~7 masters, ~14 with one replica each |
+| Throughput | 10M ops/s ÷ ~100k ops/s per single-threaded node (no pipelining) | ~100 masters, so throughput, not memory, decides node count at this target |
+| Virtual nodes | 100 vnodes per node gives per-node load within roughly ±10% (error shrinks like 1/sqrt(vnodes)) | even enough; 1 vnode per node can be 2-3x off |
+| Adding a 4th node | consistent hashing moves ~25% of keys; modulo moves 75% | the rest of the cluster keeps its cache |
+
+### Two worked scenarios
+- **Hot key.** One key gets 300k reads/s; a node serves ~100k/s. Salt it into n=4 copies (`key:1..4`): ~75k/s each. Cost: a write or invalidation must hit all 4 copies, and they can briefly disagree.
+- **Stampede.** A key read 10k times/s expires; the database query takes 50 ms. During that 50 ms about 10,000 × 0.05 = **500** requests all miss and hit the database. **Single-flight** (one request recomputes, the others wait for it) cuts that to 1; serving the stale value while one request refreshes also works.
+
+### Failure modes
+| What breaks | Effect | Mitigation |
+|---|---|---|
+| Master dies with unreplicated writes | the last few ms of writes are lost | acceptable for a cache; for stricter needs use `WAIT` or a database |
+| Network partition | old master keeps taking writes until it notices | node timeout, and `min-replicas-to-write` so an isolated master stops accepting writes |
+| Cold cache after restart or deploy | all reads hit the database | warm up gradually, rate-limit database fallbacks, keep replicas |
+| Huge value or key (say 1 GB) | blocks the single event loop for everyone | cap value size, use `UNLINK` (async delete) and `SCAN`, never `KEYS *` |
+| Stale topology in client | requests go to the wrong node | server answers `MOVED`/`ASK`; client refreshes its map |
+| Memory full with `noeviction` | writes fail | pick an eviction policy (`allkeys-lru`) for a pure cache |
+| Replica reads | stale data | only for data that tolerates it; read from master otherwise |
+
+### What is expected at each level
+- **Mid:** hash table plus LRU, TTL, cache-aside vs write-through, why sharding is needed.
+- **Senior:** consistent hashing with vnodes, replication and failover, hot keys, thundering herd, sizing for memory and ops/s.
+- **Staff+:** slot-based vs ring partitioning, split-brain handling, consistency of invalidation across L1/L2, cost per GB, when to use a database instead.

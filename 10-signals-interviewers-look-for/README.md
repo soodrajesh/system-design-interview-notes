@@ -39,3 +39,7 @@ Reading the interviewer: follow-up questions are usually either clarification re
 ## Takeaways
 
 Communication errors are the cheapest to fix with practice; they apply beyond system design. Practice out loud, because under pressure even simple arithmetic evaporates.
+
+## Today (2026)
+
+Reported, not official (prep-site and candidate accounts; confirm with your recruiter): some companies now allow or expect an AI assistant in selected rounds (Meta is reported to, Google is reported to be piloting it, Amazon is reported to ban it unless told otherwise). The video's point about not pasting a result from ChatGPT still holds in rounds where AI is not allowed. Where it is allowed, the signals above (judgment, verifying results, explaining why) matter more, not less, because the interviewer can no longer infer your skill from raw output.

@@ -36,6 +36,6 @@ lanes = [
 ]
 build(os.path.join(os.path.dirname(__file__), "architecture.svg"), "Design a stock trading app (Robinhood)",
       "Real-time price distribution · three independently scalable layers · NBBO aggregation · WebSockets", lanes,
-      notes=["Scale: 100M users × 100 stocks = 10B positions. Focus = showing the correct, current price cheaply",
+      notes=["Scale: 100M users × 100 stocks = 10B positions (upper bound, ~500 GB). Focus = showing the correct, current price cheaply",
              "Concerns: few client connections (battery/data), few paid exchange connections, each layer scales on its own",
              "Layers: user layer (large) / routing layer (Redis) / exchange layer (small, ticker-sharded)"])

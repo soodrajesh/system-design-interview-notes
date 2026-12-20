@@ -38,6 +38,6 @@ lanes = [
 ]
 build(os.path.join(os.path.dirname(__file__), "architecture.svg"), "Design YouTube",
       "Upload → transcode → CDN streaming · adaptive bitrate · keyword-index search · replication everywhere", lanes,
-      notes=["Scale: 2B users, 500M DAU × 5 videos = 2.5B views/day; 100M creators × 2 uploads = 200M videos/day × 100 MB = 20 PB/day",
+      notes=["Scale: 2B users, 500M DAU × 5 videos = 2.5B views/day; 100M creators × 2 uploads = 200M videos/day × 100 MB = 20 PB/day (extreme upper bound; real uploads ≈ 500 h video/min)",
              "Read-heavy; requirements: high availability, scalability, reliability (uploaded video is never lost), low latency / no buffering",
              "Left out: likes, comments, dislikes. Replicas and multiple CDNs for scale; a leader CDN as source of truth"])
